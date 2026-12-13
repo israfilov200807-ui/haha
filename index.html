@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070a14">
+<title>Желания</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@property --glow{syntax:'<color>';inherits:true;initial-value:#8fc1ff}
+:root{--bg:#070a14;--ink:#eaf0ff;--mute:#8791ae;--gold:#e9bf74;--line:rgba(255,255,255,.09);--sa:env(safe-area-inset-bottom,0px);--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif}
+body{--glow:#8fc1ff;transition:--glow .9s;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(var(--sa) + 110px)}
+body[data-t=her]{--glow:#f2a56b}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 55% at 50% -12%,color-mix(in srgb,var(--glow) 32%,transparent),transparent 70%),radial-gradient(90% 45% at 100% 105%,color-mix(in srgb,var(--glow) 14%,transparent),transparent)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+header{position:relative;padding-top:8px}
+h1{font:600 52px/1 var(--serif);margin:6px 0 6px;letter-spacing:.01em}
+#cd{color:var(--mute);margin:0 0 6px}
+.warn{color:var(--gold);font-size:12px;opacity:.8;margin:0 0 14px}
+#who{position:absolute;right:0;top:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:6px 12px;font:600 12px Manrope}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03);backdrop-filter:blur(10px);margin:14px 0 18px}
+.seg i{position:absolute;inset:3px 50% 3px 3px;border-radius:99px;background:color-mix(in srgb,var(--glow) 20%,#0c1224);box-shadow:0 0 26px color-mix(in srgb,var(--glow) 40%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--glow) 50%,transparent);transition:transform .5s cubic-bezier(.3,1.35,.5,1)}
+body[data-t=her] .seg i{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--mute);font:600 16px Manrope;padding:13px}
+body[data-t=him] .seg [data-t=him],body[data-t=her] .seg [data-t=her]{color:var(--ink)}
+#grid{columns:2;column-gap:12px}
+.card{break-inside:avoid;position:relative;margin:0 0 12px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0c1224;transition:transform .2s;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--glow) 35%,transparent)}
+.card:active{transform:scale(.97)}
+.pic{position:relative;background:linear-gradient(160deg,hsl(var(--h) 42% 24%),hsl(calc(var(--h) + 30) 46% 9%));background-size:cover;background-position:center}
+.pic.has .ph{display:none}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font:600 72px var(--serif);opacity:.3}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 12px;background:linear-gradient(transparent,rgba(5,8,16,.93))}
+.cap h3{font:600 21px/1.05 var(--serif);margin:0;word-break:break-word}
+.cap small{color:var(--gold);font-weight:600}
+.tag{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:99px;background:rgba(7,10,20,.72);backdrop-filter:blur(8px);color:var(--gold);font-size:12px;border:1px solid rgba(233,191,116,.4)}
+.empty{column-span:all;text-align:center;color:var(--mute);padding:70px 24px;font-size:16px}
+.fab{position:fixed;right:18px;bottom:calc(var(--sa) + 22px);z-index:6;width:62px;height:62px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffe2a6,#d6a04e);color:#2a1a02;font:400 36px/1 Manrope;box-shadow:0 0 0 7px rgba(233,191,116,.12),0 10px 40px rgba(233,191,116,.45);transition:transform .2s}
+.fab:active{transform:scale(.92) rotate(90deg)}
+body:not([data-mine]) .fab{display:none}
+#bk{position:fixed;inset:0;background:rgba(3,5,12,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+#sh{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;z-index:21;background:#0b1020;border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:16px 18px calc(var(--sa) + 22px);transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.9,.3,1)}
+body.open #bk{opacity:1;pointer-events:auto}body.open #sh{transform:none}
+#sh h2{font:600 32px/1.05 var(--serif);margin:4px 0 10px}
+#sh p{color:var(--mute);margin:0 0 12px}
+.pr{color:var(--gold);font-weight:600;margin:-4px 0 10px}.note{color:var(--ink)!important;opacity:.8}
+.big{border-radius:20px;aspect-ratio:4/5;max-height:50vh;width:100%;margin-bottom:14px}
+input,textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:13px 14px;font:inherit;margin-bottom:10px;resize:none}
+input:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--glow) 60%,transparent)}
+.btn{display:block;width:100%;text-align:center;padding:15px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:600 15px Manrope;margin-top:8px}
+.btn.p{background:linear-gradient(#f0cc88,#d6a04e);color:#2a1a02;border:0}.btn.d{color:#ff8a8a}
+#pv{height:150px;border-radius:16px;background-size:cover;background-position:center;margin-top:10px;color:var(--mute);display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-t="him">
+<canvas id="snow"></canvas>
+<header><button id="who"></button><h1>Желания</h1><p id="cd"></p><p class="warn" id="wn" hidden>Локальный режим: подключи базу в CFG.DB, чтобы списки синхронизировались.</p></header>
+<nav class="seg"><i></i><button data-t="him">Он</button><button data-t="her">Она</button></nav>
+<main id="grid"></main>
+<button class="fab" id="add" aria-label="Добавить желание">+</button>
+<div id="bk"></div><section id="sh"></section>
+<script>
+/* ===== настройки ===== */
+const CFG={
+  DB:"",                       // https://ТВОЙ-ПРОЕКТ-default-rtdb.firebaseio.com  (пусто = локальный режим)
+  ROOM:"wish-2027-change-me"   // секретное слово вашей пары, поменяй на своё
+};
+/* ===================== */
+const tg=window.Telegram?.WebApp,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hap=t=>{try{tg.HapticFeedback.impactOccurred(t||'light')}catch{}};
+try{tg.ready();tg.expand();tg.disableVerticalSwipes?.();tg.setHeaderColor('#070a14');tg.setBackgroundColor('#070a14')}catch{}
+const L=JSON.parse(localStorage.wl||'{"items":{},"pics":{}}'),base=CFG.DB.replace(/\/$/,'')+'/rooms/'+CFG.ROOM+'/';
+if(!CFG.DB&&!Object.keys(L.items).length)[['him','Механическая клавиатура','8 900 ₽'],['him','Плед с оленями',''],['her','Свеча с запахом хвои','1 200 ₽'],['her','Билеты на каток','']].forEach(([o,t,p],k)=>{const id='d'+k;L.items[id]={id,o,t,p,u:'',n:'',g:'',r:false,ts:Date.now()-k}});
+async function get(p){if(!CFG.DB){const[a,b]=p.split('/');return b?L[a][b]:L[a]}return(await fetch(base+p+'.json')).json()}
+async function put(p,v){if(!CFG.DB){const[a,b]=p.split('/');v==null?delete L[a][b]:L[a][b]=v;localStorage.wl=JSON.stringify(L);return}
+  await fetch(base+p+'.json',{method:v==null?'DELETE':'PUT',body:JSON.stringify(v)})}
+let items={},pics={},me=localStorage.who,tab='him',last='',cur={},img='',up=false,lock=false;
+const hs=i=>[...i.id].reduce((a,c)=>a+c.charCodeAt(0),0),hue=i=>(i.o=='him'?215:25)+hs(i)%40;
+const bg=(el,u)=>{el.style.backgroundImage='url('+JSON.stringify(u)+')';el.classList.add('has')};
+/* --- countdown --- */
+const pl=n=>n%10==1&&n%100!=11?'день':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'дня':'дней';
+const n=Math.ceil((new Date(new Date().getFullYear()+1,0,1)-Date.now())/864e5);
+$('#cd').textContent=n>1?`До Нового года ${n} ${pl(n)}`:n==1?'Новый год уже завтра':'';
+$('#wn').hidden=!!CFG.DB;
+/* --- render --- */
+function render(){
+  document.body.dataset.t=tab;document.body.toggleAttribute('data-mine',tab===me);
+  $('#who').textContent=me?'Я — '+(me=='him'?'он':'она'):'';
+  const list=Object.values(items).filter(i=>i.o===tab).sort((a,b)=>b.ts-a.ts);
+  $('#grid').innerHTML=list.length?list.map(card).join(''):`<p class="empty">${tab===me?'Здесь пока пусто. Нажми «+» и добавь первое желание.':'Здесь пока ничего нет. Список появится, когда '+(tab=='him'?'он':'она')+' добавит первое желание.'}</p>`;
+  list.forEach(paint);
+}
+const card=i=>`<article class="card" data-id="${i.id}"><div class="pic" id="p${i.id}" style="aspect-ratio:${['4/5','1/1','3/4'][hs(i)%3]};--h:${hue(i)}"><span class="ph">${esc([...i.t][0])}</span><div class="cap"><h3>${esc(i.t)}</h3>${i.p?`<small>${esc(i.p)}</small>`:''}</div></div>${i.r&&i.o!==me?'<b class="tag">Подарю я</b>':''}</article>`;
+async function paint(i){const el=$('#p'+i.id);if(!el)return;let u=i.g;if(u==='@')u=pics[i.id]??=await get('pics/'+i.id);const e2=$('#p'+i.id);if(u&&e2)bg(e2,u)}
+async function sync(){try{const d=await get('items')||{},s=JSON.stringify(d);if(s!==last){last=s;items=d;render()}}catch{}}
+const refresh=()=>{last='';return sync()};
+setInterval(()=>document.hidden||sync(),6000);
+/* --- sheet --- */
+function show(html,l){$('#sh').innerHTML=html;lock=!!l;document.body.classList.add('open');try{tg.BackButton.show()}catch{}}
+function close(){document.body.classList.remove('open');try{tg.BackButton.hide()}catch{}}
+$('#bk').onclick=()=>lock||close();try{tg.BackButton.onClick(()=>lock||close())}catch{}
+const okay=m=>new Promise(r=>tg?.showConfirm?tg.showConfirm(m,r):r(confirm(m)));
+function ask(){show('<h2>Кто ты?</h2><p>Выбери один раз. Свой список ты редактируешь, список второго человека видишь и можешь тайно выбрать подарок.</p><button class="btn p" data-a="him">Я — он</button><button class="btn p" data-a="her">Я — она</button>',!me)}
+function view(i){cur=i;const mine=i.o===me;
+  show(`<div class="big pic" id="bp" style="--h:${hue(i)}"><span class="ph">${esc([...i.t][0])}</span></div><h2>${esc(i.t)}</h2>${i.p?`<div class="pr">${esc(i.p)}</div>`:''}${i.n?`<p class="note">${esc(i.n)}</p>`:''}${i.u?'<button class="btn" data-a="link">Открыть ссылку</button>':''}${mine?'<button class="btn" data-a="edit">Изменить</button><button class="btn d" data-a="del">Удалить</button>':`<button class="btn p" data-a="res">${i.r?'Передумал, не дарю':'Я подарю это'}</button>`}`);
+  const el=$('#bp');if(i.g==='@')(pics[i.id]?Promise.resolve(pics[i.id]):get('pics/'+i.id)).then(u=>{pics[i.id]=u;u&&bg(el,u)});else if(i.g)bg(el,i.g)}
+async function form(i={}){cur=i;up=i.g==='@';img=up?(pics[i.id]??=await get('pics/'+i.id))||'':i.g||'';
+  show(`<h2>${i.id?'Изменить':'Новое желание'}</h2><input id="fu" inputmode="url" placeholder="Ссылка на магазин или пост" value="${esc(i.u)}"><input id="ft" placeholder="Название" value="${esc(i.t)}"><input id="fp" placeholder="Цена" value="${esc(i.p)}"><textarea id="fn" rows="2" placeholder="Заметка: размер, цвет, где искать">${esc(i.n)}</textarea><label class="btn">Фото из галереи<input type="file" id="ff" accept="image/*" hidden></label><div id="pv"></div><button class="btn p" data-a="save">Сохранить</button>`);prev()}
+function prev(){const pv=$('#pv');pv.hidden=!img;pv.textContent='';pv.style.backgroundImage=img?'url('+JSON.stringify(img)+')':''}
+const shrink=f=>new Promise(ok=>{const i=new Image();i.onload=()=>{const s=Math.min(1,560/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};i.src=URL.createObjectURL(f)});
+$('#sh').onchange=async e=>{
+  if(e.target.id=='ff'&&e.target.files[0]){img=await shrink(e.target.files[0]);up=true;prev()}
+  if(e.target.id=='fu'){const u=e.target.value.trim();if(!/^https?:\/\//.test(u))return;const pv=$('#pv');pv.hidden=false;pv.textContent='Ищу превью…';
+    try{const d=(await(await fetch('https://api.microlink.io/?url='+encodeURIComponent(u))).json()).data;if(d){if(!$('#ft').value)$('#ft').value=(d.title||'').slice(0,80);if(!img&&d.image?.url){img=d.image.url;up=false}}}catch{}prev()}};
+$('#sh').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;hap();
+  if(a=='him'||a=='her'){me=tab=a;localStorage.who=a;try{tg.CloudStorage.setItem('who',a)}catch{}close();render()}
+  else if(a=='link')tg?tg.openLink(cur.u):open(cur.u,'_blank');
+  else if(a=='edit')form(cur);
+  else if(a=='del'){if(!await okay('Удалить это желание?'))return;await put('items/'+cur.id,null);await put('pics/'+cur.id,null);close();refresh()}
+  else if(a=='res'){await put('items/'+cur.id,{...cur,r:!cur.r});close();refresh()}
+  else if(a=='save'){const t=$('#ft').value.trim();if(!t){$('#ft').focus();return hap('heavy')}
+    const id=cur.id||'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    if(up&&img){await put('pics/'+id,img);pics[id]=img}
+    await put('items/'+id,{id,o:me,t,u:$('#fu').value.trim(),p:$('#fp').value.trim(),n:$('#fn').value.trim(),g:up&&img?'@':img,r:cur.r||false,ts:cur.ts||Date.now()});
+    close();refresh();try{tg.HapticFeedback.notificationOccurred('success')}catch{}}};
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c){hap('soft');view(items[c.dataset.id])}};
+$('#add').onclick=()=>{hap();form()};$('#who').onclick=ask;
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;hap('soft');render()});
+/* --- snow --- */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('#snow'),x=c.getContext('2d');let w,h;const f=[];const r=()=>{w=c.width=innerWidth;h=c.height=innerHeight};r();addEventListener('resize',r);
+  for(let i=0;i<70;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,v:Math.random()*.6+.25,d:Math.random()*6});
+  (function t(){x.clearRect(0,0,w,h);x.fillStyle='rgba(225,236,255,.75)';f.forEach(p=>{p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.3;if(p.y>h){p.y=-5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(t)})()})();
+/* --- старт --- */
+(async()=>{
+  if(!me&&tg?.isVersionAtLeast?.('6.9'))me=await new Promise(r=>{tg.CloudStorage.getItem('who',(e,v)=>r(v||''));setTimeout(()=>r(''),1500)});
+  if(me)localStorage.who=me;tab=me||'him';render();await sync();if(!me)ask();
+})();
+</script></body></html>
